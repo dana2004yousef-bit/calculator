@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آلة حاسبة | دانا محمد يوسف</title>
+    <style>
+        body { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 100vh; background: #ffeef5; font-family: sans-serif; margin: 0; padding: 20px; }
+        .header { text-align: center; margin-bottom: 15px; }
+        .header h1 { margin: 0; color: #d63384; font-size: 28px; }
+        .header p { margin: 5px 0 0; color: #555; font-size: 15px; }
+        .calculator { background: #222; padding: 20px; border-radius: 20px; width: 320px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .display { background: #fff; padding: 15px; border-radius: 10px; text-align: left; margin-bottom: 15px; min-height: 60px; }
+        #previousDisplay { color: #888; font-size: 16px; min-height: 20px; direction: ltr; }
+        #currentDisplay { font-size: 32px; font-weight: bold; direction: ltr; overflow: hidden; }
+        .buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        button { padding: 18px; font-size: 20px; border: none; border-radius: 10px; cursor: pointer; background: #333; color: #fff; }
+        button:hover { background: #444; }
+        button[data-operator] { background: #ff9500; }
+        button[data-operator].active { background: #ffcc80; color: #000; }
+        #clearBtn { background: #ff3b30; }
+        #equalsBtn { background: #34c759; }
+        .footer { margin-top: 15px; text-align: center; color: #888; font-size: 14px; }
+        .footer b { color: #d63384; }
+    </style>
+</head>
+<body>
+
+    <!-- الاسم والعنوان فوق الآلة -->
+    <div class="header">
+        <h1>🧮 آلة حاسبة تفاعلية</h1>
+        <p>مشروع الأسبوع 8 - أساسيات JavaScript</p>
+        <p>تصميم وإدارة مواقع الإنترنت 1</p>
+    </div>
+
+    <div class="calculator">
+        <div class="display">
+            <div id="previousDisplay"></div>
+            <div id="currentDisplay">0</div>
+        </div>
+
+        <div class="buttons">
+            <button id="clearBtn">C</button>
+            <button id="backspaceBtn">⌫</button>
+            <button data-operator="%">%</button>
+            <button data-operator="/">÷</button>
+
+            <button data-number="7">7</button>
+            <button data-number="8">8</button>
+            <button data-number="9">9</button>
+            <button data-operator="*">×</button>
+
+            <button data-number="4">4</button>
+            <button data-number="5">5</button>
+            <button data-number="6">6</button>
+            <button data-operator="-">-</button>
+
+            <button data-number="1">1</button>
+            <button data-number="2">2</button>
+            <button data-number="3">3</button>
+            <button data-operator="+">+</button>
+
+            <button data-number="0">0</button>
+            <button data-number=".">.</button>
+            <button id="equalsBtn" style="grid-column: span 2;">=</button>
+        </div>
+    </div>
+
+    <!-- اسمك تحت الآلة -->
+    <div class="footer">
+        Made with ❤️ by <b>دانا محمد يوسف</b>
+        <br>
+        © 2026 - جميع الحقوق محفوظة
+    </div>
+
+    <script src="calculator.js"></script>
+</body>
+</html>
